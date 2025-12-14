@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatBot</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/dayjs.js"></script>
+
+    <script type="text/babel">
+      function ChatInput() {
+        return (
+          <>
+            <input
+              type="text"
+              size="30"
+              placeholder="Send a message to Chatbot"
+            />
+            <button>Send</button>
+          </>
+        );
+      }
+
+      function ChatMessage(props) {
+        const {message,sender}=props
+
+
+        
+        return (
+          <div>
+            {sender ==="robot" && <img src="media\robot.png" width="50" alt="" />}
+            <label for="">{message} </label>
+            {sender ==="user" && <img src="media\user.png" width="50" alt="" />}
+            
+          </div>
+        );
+      }
+
+      function App(){
+        return(
+           <>
+          <ChatInput />
+          <ChatMessage message="hello" sender="user" />
+          <ChatMessage message="Hello! How can I help you?" sender="robot" />
+          <ChatMessage message="tell me today date" sender="user" />
+          <ChatMessage message="Today is December 13" sender="robot" />
+        </>
+        )
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App/>);
+    </script>
+  </body>
+</html>
